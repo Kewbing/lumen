@@ -6,6 +6,7 @@
 <title>页面未找到 — LUMEN 流明眼镜</title>
 <meta name="description" content="页面未找到">
 <meta name="theme-color" content="#F4F0E8">
+<script>try{var l=localStorage.getItem("lumen-lang"),m=/[?&]lang=(zh|en|ja|ko|es)\b/.exec(location.search);if(m)l=m[1];if(!/^(zh|en|ja|ko|es)$/.test(l||""))l="zh";document.documentElement.setAttribute("data-lang",l);document.documentElement.lang={zh:"zh-CN",en:"en",ja:"ja",ko:"ko",es:"es"}[l];}catch(e){}</script>
 <meta property="og:title" content="页面未找到 — LUMEN 流明眼镜">
 <meta property="og:description" content="页面未找到">
 <meta property="og:type" content="website">
@@ -15,18 +16,23 @@
 <link rel="preload" href="assets/fonts/CormorantGaramond-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="page-404">
+<body class="page-404" data-page="404">
 <div class="grain" aria-hidden="true"></div>
 
 <main style="min-height:70vh;display:grid;place-items:center;text-align:center;padding:120px 20px 60px">
   <div>
-    <p class="eyebrow eyebrow--plain" style="justify-content:center">404 — Page Not Found</p>
-    <h1 style="font-family:var(--serif-cn);font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:.05em;margin-top:18px">这一页，暂时失焦。</h1>
-    <p style="color:var(--ink-2);margin-top:16px">你访问的页面不存在，或者已经移动。</p>
+    <p class="eyebrow eyebrow--plain" style="justify-content:center" data-i18n="nf.eyebrow">404 — Page Not Found</p>
+    <h1 style="font-family:var(--serif-cn);font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:.05em;margin-top:18px" data-i18n="nf.h1">这一页，暂时失焦。</h1>
+    <p style="color:var(--ink-2);margin-top:16px" data-i18n="nf.p">你访问的页面不存在，或者已经移动。</p>
     <div style="margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn--solid" href="index.html">返回首页 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
-      <a class="btn btn--ghost" href="all.html">浏览全部款型</a>
+      <a class="btn btn--solid" href="index.html"><span data-i18n="nf.home">返回首页</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      <a class="btn btn--ghost" href="all.html" data-i18n="nf.all">浏览全部款型</a>
     </div>
   </div>
 </main>
-</body></html>
+<script>window.SITE_ROOT="";</script>
+<script src="assets/data/i18n.js"></script>
+<script src="assets/data/catalog.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

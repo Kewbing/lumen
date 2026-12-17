@@ -31,9 +31,9 @@
   --accent-2: #8E3418;
   --dark: #12110E;
   --ivory: #F4F0E8;
-  --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --serif-cn: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", "Noto Serif SC", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", "STSong", Georgia, serif;
+  --serif-cn: "Noto Serif SC", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --sans: "Inter", "Noto Sans SC", "Noto Sans JP", "Yu Gothic", "Hiragino Sans", "Malgun Gothic", "Apple SD Gothic Neo", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --ease: cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --gutter: clamp(20px, 4.4vw, 60px);
@@ -179,6 +179,70 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mmenu__link i { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 16px; color: var(--accent); }
 .mmenu__link small { margin-left: auto; font-family: var(--sans); font-size: 11.5px; letter-spacing: .18em; color: var(--muted); }
 .mmenu__foot { padding-top: 28px; font-size: 12.5px; letter-spacing: .14em; color: var(--muted); }
+.mmenu__lang { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.mmenu__lang button {
+  padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; cursor: pointer;
+  font-size: 12.5px; letter-spacing: .04em; color: var(--ink-2); transition: background .3s, color .3s, border-color .3s;
+}
+.mmenu__lang button.is-active { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+
+/* ---------- Language switcher ---------- */
+.lang { position: relative; }
+.lang__btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px 0 11px;
+  border-radius: 999px; border: 1px solid var(--line-2); background: transparent; cursor: pointer;
+  font-size: 11.5px; letter-spacing: .1em; color: var(--ink-2);
+  transition: background .3s, border-color .3s, color .3s;
+}
+.lang__btn:hover, .lang.is-open .lang__btn { background: rgba(20, 19, 16, .06); color: var(--ink); }
+.lang__globe { width: 16px; height: 16px; flex: 0 0 auto; }
+.lang__chev { width: 9px; height: 6px; opacity: .55; flex: 0 0 auto; transition: transform .3s var(--ease); }
+.lang.is-open .lang__chev { transform: rotate(180deg); }
+.lang__cur { line-height: 1; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.lang__menu {
+  position: absolute; top: calc(100% + 10px); right: 0; min-width: 172px; padding: 8px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 30px 70px -24px rgba(30, 22, 12, .35);
+  display: flex; flex-direction: column; gap: 2px; z-index: 10;
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px);
+  transition: opacity .3s var(--ease), transform .35s var(--ease-out), visibility .3s;
+}
+.lang.is-open .lang__menu { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.lang__opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: 11px; background: transparent; cursor: pointer;
+  font-size: 13.5px; letter-spacing: .04em; color: var(--ink-2); text-align: left; white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+.lang__opt:hover { background: var(--bg-2); color: var(--ink); }
+.lang__opt.is-active { color: var(--ink); font-weight: 500; }
+.lang__opt.is-active::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
+
+/* Non-Chinese display headings: wider copy is scaled so it stays on one line */
+html[data-lang="en"] .hero__title,
+html[data-lang="es"] .hero__title { font-size: clamp(34px, 4vw, 58px); letter-spacing: .01em; }
+html[data-lang="ja"] .hero__title,
+html[data-lang="ko"] .hero__title { font-size: clamp(40px, 4.8vw, 70px); }
+html[data-lang="en"] .coll-hero__title,
+html[data-lang="es"] .coll-hero__title { font-size: clamp(34px, 4.2vw, 60px); letter-spacing: .02em; }
+html[data-lang="ja"] .coll-hero__title,
+html[data-lang="ko"] .coll-hero__title { font-size: clamp(36px, 4.8vw, 66px); }
+html[data-lang="en"] .about-hero h1,
+html[data-lang="es"] .about-hero h1 { font-size: clamp(38px, 4.8vw, 70px); letter-spacing: .02em; }
+html:not([data-lang="zh"]) .mmenu__link { font-size: 22px; letter-spacing: .02em; }
+html[data-lang="ja"] .mmenu__link,
+html[data-lang="ko"] .mmenu__link { font-size: 20px; }
+
+/* Hide duplicated Latin sub-labels when the page itself is in English / Spanish */
+em:empty { display: none; }
+html[data-lang="en"] .coll-card__title em,
+html[data-lang="en"] .coll-hero__title em,
+html[data-lang="en"] .index-row__name em,
+html[data-lang="en"] .next-coll b em,
+html[data-lang="en"] .nav__drop-en,
+html[data-lang="en"] .footer__col a small,
+html[data-lang="en"] .mmenu__link small { display: none; }
+html[data-lang="es"] .footer__col a small { display: none; }
 
 /* ---------- Reveal animations ---------- */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease) var(--d, 0s), transform 1s var(--ease-out) var(--d, 0s); }
@@ -666,6 +730,8 @@ body.modal-open { overflow: hidden; }
   .model-card__model { font-size: 17px; }
   .model-card__go { display: none; }
   .hero__cta .btn { padding: 14px 22px; }
+  .lang__btn { height: 36px; padding: 0 10px 0 9px; gap: 6px; }
+  .lang__globe { width: 15px; height: 15px; }
   .hero__meta b { font-size: 28px; }
   .philo-stats { gap: 12px; }
   .footer__grid { grid-template-columns: 1fr; }

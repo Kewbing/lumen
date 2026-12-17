@@ -6,6 +6,7 @@
 <title>LUMEN 流明眼镜 — 线上产品画册 · 六大眼镜系列</title>
 <meta name="description" content="流明眼镜线上画册：太阳镜、平光镜、老花镜、折叠太阳镜、眉毛架、骑行镜六大系列，共 790 款型，按型号快速检索。">
 <meta name="theme-color" content="#F4F0E8">
+<script>try{var l=localStorage.getItem("lumen-lang"),m=/[?&]lang=(zh|en|ja|ko|es)\b/.exec(location.search);if(m)l=m[1];if(!/^(zh|en|ja|ko|es)$/.test(l||""))l="zh";document.documentElement.setAttribute("data-lang",l);document.documentElement.lang={zh:"zh-CN",en:"en",ja:"ja",ko:"ko",es:"es"}[l];}catch(e){}</script>
 <meta property="og:title" content="LUMEN 流明眼镜 — 线上产品画册 · 六大眼镜系列">
 <meta property="og:description" content="流明眼镜线上画册：太阳镜、平光镜、老花镜、折叠太阳镜、眉毛架、骑行镜六大系列，共 790 款型，按型号快速检索。">
 <meta property="og:type" content="website">
@@ -19,33 +20,44 @@
 <div class="grain" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="container nav__inner">
-    <a class="nav__brand" href="index.html" aria-label="LUMEN 流明眼镜 首页">
-      <svg class="nav__mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12.5" cy="22.5" r="8.8"/><circle cx="27.5" cy="22.5" r="8.8"/><path d="M21.3 22.5c-1-.9-2.6-.9-3.6 0"/><path d="M3.7 20.2 7 15.4M36.3 20.2 33 15.4"/></svg><span class="nav__word">LUMEN</span><span class="nav__sub">流明眼镜</span>
+    <a class="nav__brand" href="index.html" aria-label="LUMEN 流明眼镜 首页" data-i18n-aria="brand.aria">
+      <svg class="nav__mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12.5" cy="22.5" r="8.8"/><circle cx="27.5" cy="22.5" r="8.8"/><path d="M21.3 22.5c-1-.9-2.6-.9-3.6 0"/><path d="M3.7 20.2 7 15.4M36.3 20.2 33 15.4"/></svg><span class="nav__word">LUMEN</span><span class="nav__sub" data-i18n="brand.sub">流明眼镜</span>
     </a>
     <nav class="nav__links" aria-label="主导航">
       <div class="nav__item">
-        <a class="nav__link is-active" href="index.html#collections">系列</a>
-        <div class="nav__dropdown"><a class="nav__drop-link" href="collections/sunglasses/"><span class="nav__drop-no">01</span><span class="nav__drop-name">太阳镜</span><span class="nav__drop-en">SUNGLASSES</span></a><a class="nav__drop-link" href="collections/optical/"><span class="nav__drop-no">02</span><span class="nav__drop-name">平光镜</span><span class="nav__drop-en">OPTICAL</span></a><a class="nav__drop-link" href="collections/reading/"><span class="nav__drop-no">03</span><span class="nav__drop-name">老花镜</span><span class="nav__drop-en">READING</span></a><a class="nav__drop-link" href="collections/folding/"><span class="nav__drop-no">04</span><span class="nav__drop-name">折叠太阳镜</span><span class="nav__drop-en">FOLDING</span></a><a class="nav__drop-link" href="collections/browline/"><span class="nav__drop-no">05</span><span class="nav__drop-name">眉毛架</span><span class="nav__drop-en">BROWLINE</span></a><a class="nav__drop-link" href="collections/cycling/"><span class="nav__drop-no">06</span><span class="nav__drop-name">骑行镜</span><span class="nav__drop-en">CYCLING</span></a></div>
+        <a class="nav__link is-active" href="index.html#collections" data-i18n="nav.series">系列</a>
+        <div class="nav__dropdown"><a class="nav__drop-link" href="collections/sunglasses/"><span class="nav__drop-no">01</span><span class="nav__drop-name" data-i18n="coll.sunglasses.name">太阳镜</span><span class="nav__drop-en">SUNGLASSES</span></a><a class="nav__drop-link" href="collections/optical/"><span class="nav__drop-no">02</span><span class="nav__drop-name" data-i18n="coll.optical.name">平光镜</span><span class="nav__drop-en">OPTICAL</span></a><a class="nav__drop-link" href="collections/reading/"><span class="nav__drop-no">03</span><span class="nav__drop-name" data-i18n="coll.reading.name">老花镜</span><span class="nav__drop-en">READING</span></a><a class="nav__drop-link" href="collections/folding/"><span class="nav__drop-no">04</span><span class="nav__drop-name" data-i18n="coll.folding.name">折叠太阳镜</span><span class="nav__drop-en">FOLDING</span></a><a class="nav__drop-link" href="collections/browline/"><span class="nav__drop-no">05</span><span class="nav__drop-name" data-i18n="coll.browline.name">眉毛架</span><span class="nav__drop-en">BROWLINE</span></a><a class="nav__drop-link" href="collections/cycling/"><span class="nav__drop-no">06</span><span class="nav__drop-name" data-i18n="coll.cycling.name">骑行镜</span><span class="nav__drop-en">CYCLING</span></a></div>
       </div>
-      <a class="nav__link" href="all.html">全部款型</a>
-      <a class="nav__link" href="about.html">品牌</a>
-      <a class="nav__link" href="contact.html">联系</a>
+      <a class="nav__link" href="all.html" data-i18n="nav.all">全部款型</a>
+      <a class="nav__link" href="about.html" data-i18n="nav.about">品牌</a>
+      <a class="nav__link" href="contact.html" data-i18n="nav.contact">联系</a>
     </nav>
     <div class="nav__actions">
-      <a class="icon-btn" href="all.html" aria-label="搜索款型" title="搜索款型"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.6"/><path d="m13.4 13.4 3.6 3.6"/></svg></a>
-      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+      <div class="lang" id="lang">
+        <button class="lang__btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="切换语言" data-i18n-aria="nav.lang">
+          <svg class="lang__globe" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c2 2 3 4.5 3 7.2s-1 5.2-3 7.2c-2-2-3-4.5-3-7.2s1-5.2 3-7.2Z"/></svg><span class="lang__cur" id="langCur">中文</span><svg class="lang__chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg>
+        </button>
+        <div class="lang__menu" id="langMenu" role="listbox" aria-label="Language">
+          <button class="lang__opt" type="button" role="option" data-lang="zh" lang="zh-CN">中文</button><button class="lang__opt" type="button" role="option" data-lang="en" lang="en">English</button><button class="lang__opt" type="button" role="option" data-lang="ja" lang="ja">日本語</button><button class="lang__opt" type="button" role="option" data-lang="ko" lang="ko">한국어</button><button class="lang__opt" type="button" role="option" data-lang="es" lang="es">Español</button>
+        </div>
+      </div>
+      <a class="icon-btn" href="all.html" aria-label="搜索款型" title="搜索款型" data-i18n-aria="nav.search" data-i18n-title="nav.search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.6"/><path d="m13.4 13.4 3.6 3.6"/></svg></a>
+      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="打开菜单" data-i18n-aria="nav.menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 <div class="mmenu" id="mmenu">
   <nav class="mmenu__links" aria-label="移动端导航">
-    <a class="mmenu__link" href="index.html">首页 <small>HOME</small></a>
-    <a class="mmenu__link" href="collections/sunglasses/"><i>01</i>太阳镜 <small>SUNGLASSES · 283</small></a><a class="mmenu__link" href="collections/optical/"><i>02</i>平光镜 <small>OPTICAL · 169</small></a><a class="mmenu__link" href="collections/reading/"><i>03</i>老花镜 <small>READING · 287</small></a><a class="mmenu__link" href="collections/folding/"><i>04</i>折叠太阳镜 <small>FOLDING · 35</small></a><a class="mmenu__link" href="collections/browline/"><i>05</i>眉毛架 <small>BROWLINE · 10</small></a><a class="mmenu__link" href="collections/cycling/"><i>06</i>骑行镜 <small>CYCLING · 6</small></a>
-    <a class="mmenu__link" href="all.html">全部款型 <small>ALL</small></a>
-    <a class="mmenu__link" href="about.html">品牌 <small>ABOUT</small></a>
-    <a class="mmenu__link" href="contact.html">联系方式 <small>CONTACT</small></a>
+    <a class="mmenu__link" href="index.html"><span data-i18n="mmenu.home">首页</span> <small>HOME</small></a>
+    <a class="mmenu__link" href="collections/sunglasses/"><i>01</i><span data-i18n="coll.sunglasses.name">太阳镜</span> <small>SUNGLASSES · 283</small></a><a class="mmenu__link" href="collections/optical/"><i>02</i><span data-i18n="coll.optical.name">平光镜</span> <small>OPTICAL · 169</small></a><a class="mmenu__link" href="collections/reading/"><i>03</i><span data-i18n="coll.reading.name">老花镜</span> <small>READING · 287</small></a><a class="mmenu__link" href="collections/folding/"><i>04</i><span data-i18n="coll.folding.name">折叠太阳镜</span> <small>FOLDING · 35</small></a><a class="mmenu__link" href="collections/browline/"><i>05</i><span data-i18n="coll.browline.name">眉毛架</span> <small>BROWLINE · 10</small></a><a class="mmenu__link" href="collections/cycling/"><i>06</i><span data-i18n="coll.cycling.name">骑行镜</span> <small>CYCLING · 6</small></a>
+    <a class="mmenu__link" href="all.html"><span data-i18n="nav.all">全部款型</span> <small>ALL</small></a>
+    <a class="mmenu__link" href="about.html"><span data-i18n="nav.about">品牌</span> <small>ABOUT</small></a>
+    <a class="mmenu__link" href="contact.html"><span data-i18n="nav.contact">联系方式</span> <small>CONTACT</small></a>
   </nav>
-  <div class="mmenu__foot">LUMEN · 流明眼镜 — OPTICAL ATELIER</div>
+  <div class="mmenu__foot">
+    <div class="mmenu__lang" role="group" aria-label="切换语言" data-i18n-aria="nav.lang"><button type="button" data-lang="zh" lang="zh-CN">中文</button><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="ja" lang="ja">日本語</button><button type="button" data-lang="ko" lang="ko">한국어</button><button type="button" data-lang="es" lang="es">Español</button></div>
+    <div class="mmenu__brand">LUMEN · <span data-i18n="brand.sub">流明眼镜</span> — OPTICAL ATELIER</div>
+  </div>
 </div>
 
 <main>
@@ -58,23 +70,23 @@
       <div class="hero__copy">
         <p class="eyebrow reveal">Optical Atelier — 2026 Collection</p>
         <h1 class="hero__title">
-          <span class="reveal-line"><span>以光为镜，</span></span>
-          <span class="reveal-line" style="--d:.12s"><span>看见万千<em>视界</em></span></span>
+          <span class="reveal-line"><span data-i18n="hero.t1">以光为镜，</span></span>
+          <span class="reveal-line" style="--d:.12s"><span><span data-i18n="hero.t2a">看见万千</span><em data-i18n="hero.t2b">视界</em></span></span>
         </h1>
-        <p class="hero__lead reveal" style="--d:.3s">六大眼镜系列 · 790 款型。从复古眉线到运动曲面，从渐变染色到水银镜面——一次关于光、轮廓与自我的收藏。</p>
+        <p class="hero__lead reveal" style="--d:.3s" data-i18n="hero.lead">六大眼镜系列 · 790 款型。从复古眉线到运动曲面，从渐变染色到水银镜面——一次关于光、轮廓与自我的收藏。</p>
         <div class="hero__cta reveal" style="--d:.42s">
-          <a class="btn btn--solid" href="#collections">探索系列 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
-          <a class="btn btn--ghost" href="all.html">浏览全部款型</a>
+          <a class="btn btn--solid" href="#collections"><span data-i18n="hero.cta1">探索系列</span> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+          <a class="btn btn--ghost" href="all.html" data-i18n="hero.cta2">浏览全部款型</a>
         </div>
         <div class="hero__meta reveal" style="--d:.54s">
-          <div><b>06</b><span>系列<i>Series</i></span></div>
-          <div><b>790</b><span>款型<i>Models</i></span></div>
-          <div><b>2,642</b><span>配色<i>Colourways</i></span></div>
+          <div><b>06</b><span data-i18n="hero.stat.series">系列<i>Series</i></span></div>
+          <div><b>790</b><span data-i18n="hero.stat.models">款型<i>Models</i></span></div>
+          <div><b>2,642</b><span data-i18n="hero.stat.colors">配色<i>Colourways</i></span></div>
         </div>
       </div>
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__card hero__card--a" data-depth="26" data-rot="-5deg"><img src="assets/catalog/sunglasses/001c.webp" width="880" height="567" alt="太阳镜 MODEL 312" fetchpriority="high"></div><div class="hero__card hero__card--b" data-depth="-18" data-rot="6deg"><img src="assets/catalog/folding/002c.webp" width="880" height="760" alt="折叠太阳镜 MODEL 311" fetchpriority="high"></div><div class="hero__card hero__card--c" data-depth="34" data-rot="4deg"><img src="assets/catalog/optical/002c.webp" width="880" height="378" alt="平光镜 MODEL 8579" fetchpriority="high"></div>
-        <span class="hero__tag"><i></i>MODEL 312 · 太阳镜</span>
+        <span class="hero__tag"><i></i>MODEL 312 · <span data-i18n="coll.sunglasses.name">太阳镜</span></span>
       </div>
     </div>
     <div class="hero__scroll">Scroll</div>
@@ -88,81 +100,81 @@
     <div class="container">
       <div class="sec-head reveal">
         <span class="sec-head__idx">01</span>
-        <h2 class="sec-head__title">系列巡礼</h2>
-        <span class="sec-head__en">Collections</span>
-        <p class="sec-head__desc">六大系列，各有其光。从日常到运动，从复古到未来，选择属于你的那一副轮廓。</p>
+        <h2 class="sec-head__title" data-i18n="sec.coll.title">系列巡礼</h2>
+        <span class="sec-head__en" data-i18n="sec.coll.en">Collections</span>
+        <p class="sec-head__desc" data-i18n="sec.coll.desc">六大系列，各有其光。从日常到运动，从复古到未来，选择属于你的那一副轮廓。</p>
       </div>
       <div class="coll-grid">
         <a class="coll-card coll-card--1 reveal" href="collections/sunglasses/">
       <div class="coll-card__media" style="--tint:#E8DBC6;--rot:-2.5deg">
-        <span class="coll-card__count">283 款</span>
+        <span class="coll-card__count" data-i18n="coll.count" data-n="283">283 款</span>
         <span class="coll-card__tile"><img src="assets/catalog/sunglasses/001c.webp" width="880" height="567" loading="lazy" decoding="async" alt="太阳镜系列"></span>
       </div>
       <div class="coll-card__body">
         <span class="coll-card__no">N° 01</span>
-        <h3 class="coll-card__title">太阳镜<em>SUNGLASSES</em></h3>
-        <p class="coll-card__desc">以色彩过滤世界，让每一次出行都自带滤镜。</p>
-        <span class="coll-card__link">探索系列 <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
+        <h3 class="coll-card__title"><span data-i18n="coll.sunglasses.name">太阳镜</span><em>SUNGLASSES</em></h3>
+        <p class="coll-card__desc" data-i18n="coll.sunglasses.tag">以色彩过滤世界，让每一次出行都自带滤镜。</p>
+        <span class="coll-card__link"><span data-i18n="coll.explore">探索系列</span> <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
       </div>
     </a>
 <a class="coll-card coll-card--2 reveal" href="collections/optical/">
       <div class="coll-card__media" style="--tint:#DCE0D2;--rot:2.5deg">
-        <span class="coll-card__count">169 款</span>
+        <span class="coll-card__count" data-i18n="coll.count" data-n="169">169 款</span>
         <span class="coll-card__tile"><img src="assets/catalog/optical/002c.webp" width="880" height="378" loading="lazy" decoding="async" alt="平光镜系列"></span>
       </div>
       <div class="coll-card__body">
         <span class="coll-card__no">N° 02</span>
-        <h3 class="coll-card__title">平光镜<em>OPTICAL</em></h3>
-        <p class="coll-card__desc">无度数，亦是一种态度。</p>
-        <span class="coll-card__link">探索系列 <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
+        <h3 class="coll-card__title"><span data-i18n="coll.optical.name">平光镜</span><em>OPTICAL</em></h3>
+        <p class="coll-card__desc" data-i18n="coll.optical.tag">无度数，亦是一种态度。</p>
+        <span class="coll-card__link"><span data-i18n="coll.explore">探索系列</span> <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
       </div>
     </a>
 <a class="coll-card coll-card--3 reveal" href="collections/reading/">
       <div class="coll-card__media" style="--tint:#EADDD3;--rot:-2deg">
-        <span class="coll-card__count">287 款</span>
+        <span class="coll-card__count" data-i18n="coll.count" data-n="287">287 款</span>
         <span class="coll-card__tile"><img src="assets/catalog/reading/002c.webp" width="880" height="378" loading="lazy" decoding="async" alt="老花镜系列"></span>
       </div>
       <div class="coll-card__body">
         <span class="coll-card__no">N° 03</span>
-        <h3 class="coll-card__title">老花镜<em>READING</em></h3>
-        <p class="coll-card__desc">岁月赠予的从容，从清晰阅读开始。</p>
-        <span class="coll-card__link">探索系列 <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
+        <h3 class="coll-card__title"><span data-i18n="coll.reading.name">老花镜</span><em>READING</em></h3>
+        <p class="coll-card__desc" data-i18n="coll.reading.tag">岁月赠予的从容，从清晰阅读开始。</p>
+        <span class="coll-card__link"><span data-i18n="coll.explore">探索系列</span> <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
       </div>
     </a>
 <a class="coll-card coll-card--4 reveal" href="collections/folding/">
       <div class="coll-card__media" style="--tint:#D9E1E5;--rot:2deg">
-        <span class="coll-card__count">35 款</span>
+        <span class="coll-card__count" data-i18n="coll.count" data-n="35">35 款</span>
         <span class="coll-card__tile"><img src="assets/catalog/folding/002c.webp" width="880" height="760" loading="lazy" decoding="async" alt="折叠太阳镜系列"></span>
       </div>
       <div class="coll-card__body">
         <span class="coll-card__no">N° 04</span>
-        <h3 class="coll-card__title">折叠太阳镜<em>FOLDING</em></h3>
-        <p class="coll-card__desc">折叠之间，随身携带一整个夏天。</p>
-        <span class="coll-card__link">探索系列 <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
+        <h3 class="coll-card__title"><span data-i18n="coll.folding.name">折叠太阳镜</span><em>FOLDING</em></h3>
+        <p class="coll-card__desc" data-i18n="coll.folding.tag">折叠之间，随身携带一整个夏天。</p>
+        <span class="coll-card__link"><span data-i18n="coll.explore">探索系列</span> <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
       </div>
     </a>
 <a class="coll-card coll-card--5 reveal" href="collections/browline/">
       <div class="coll-card__media" style="--tint:#EBE1CB;--rot:-2deg">
-        <span class="coll-card__count">10 款</span>
+        <span class="coll-card__count" data-i18n="coll.count" data-n="10">10 款</span>
         <span class="coll-card__tile"><img src="assets/catalog/browline/004c.webp" width="880" height="188" loading="lazy" decoding="async" alt="眉毛架系列"></span>
       </div>
       <div class="coll-card__body">
         <span class="coll-card__no">N° 05</span>
-        <h3 class="coll-card__title">眉毛架<em>BROWLINE</em></h3>
-        <p class="coll-card__desc">复古的眉线，勾勒面部的黄金比例。</p>
-        <span class="coll-card__link">探索系列 <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
+        <h3 class="coll-card__title"><span data-i18n="coll.browline.name">眉毛架</span><em>BROWLINE</em></h3>
+        <p class="coll-card__desc" data-i18n="coll.browline.tag">复古的眉线，勾勒面部的黄金比例。</p>
+        <span class="coll-card__link"><span data-i18n="coll.explore">探索系列</span> <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
       </div>
     </a>
 <a class="coll-card coll-card--6 reveal" href="collections/cycling/">
       <div class="coll-card__media" style="--tint:#D9DBD6;--rot:1.6deg">
-        <span class="coll-card__count">6 款</span>
+        <span class="coll-card__count" data-i18n="coll.count" data-n="6">6 款</span>
         <span class="coll-card__tile"><img src="assets/catalog/cycling/001c.webp" width="880" height="567" loading="lazy" decoding="async" alt="骑行镜系列"></span>
       </div>
       <div class="coll-card__body">
         <span class="coll-card__no">N° 06</span>
-        <h3 class="coll-card__title">骑行镜<em>CYCLING</em></h3>
-        <p class="coll-card__desc">迎风而行，为每一公里提供清晰视野。</p>
-        <span class="coll-card__link">探索系列 <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
+        <h3 class="coll-card__title"><span data-i18n="coll.cycling.name">骑行镜</span><em>CYCLING</em></h3>
+        <p class="coll-card__desc" data-i18n="coll.cycling.tag">迎风而行，为每一公里提供清晰视野。</p>
+        <span class="coll-card__link"><span data-i18n="coll.explore">探索系列</span> <i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></i></span>
       </div>
     </a>
 
@@ -175,32 +187,32 @@
       <div class="sel-head">
         <div class="sec-head reveal" style="margin-bottom:0">
           <span class="sec-head__idx">02</span>
-          <h2 class="sec-head__title">本季精选</h2>
-          <span class="sec-head__en">Selected</span>
+          <h2 class="sec-head__title" data-i18n="sec.sel.title">本季精选</h2>
+          <span class="sec-head__en" data-i18n="sec.sel.en">Selected</span>
         </div>
         <div class="sel-nav">
-          <button type="button" data-car-prev aria-label="上一组"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg></button>
-          <button type="button" data-car-next aria-label="下一组"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+          <button type="button" data-car-prev aria-label="上一组" data-i18n-aria="sel.prev"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"/></svg></button>
+          <button type="button" data-car-next aria-label="下一组" data-i18n-aria="sel.next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
         </div>
       </div>
       <div class="sel-track" id="selTrack" aria-label="精选款型"></div>
-      <p class="sel-hint">Drag to explore — 点击查看详情</p>
+      <p class="sel-hint" data-i18n="sel.hint">Drag to explore — 点击查看详情</p>
     </div>
   </section>
 
   <section class="philosophy" id="philosophy">
     <div class="container philo-grid">
       <div class="philo-quote reveal">
-        眼镜，是面部的<br><em>第一件雕塑</em>。
-        <small>“The first sculpture on your face.”</small>
+        <span data-i18n="philo.quote">眼镜，是面部的<br><em>第一件雕塑</em>。</span>
+        <small data-i18n="philo.small">“The first sculpture on your face.”</small>
       </div>
       <div class="philo-body reveal" style="--d:.12s">
-        <p>我们相信，一副眼镜的意义不止于矫正视力。它是光线进入眼睛前经过的第一道建筑，是面部轮廓上最克制的装饰，也是一个人对世界的第一句自我介绍。</p>
-        <p>流明眼镜汇集六大系列、790 款型：从金属的冷冽到板材的温润，从复古眉线到运动曲面，从变色镜片到水银镀膜，为每一种面孔提供恰如其分的表达。</p>
+        <p data-i18n="philo.p1">我们相信，一副眼镜的意义不止于矫正视力。它是光线进入眼睛前经过的第一道建筑，是面部轮廓上最克制的装饰，也是一个人对世界的第一句自我介绍。</p>
+        <p data-i18n="philo.p2">流明眼镜汇集六大系列、790 款型：从金属的冷冽到板材的温润，从复古眉线到运动曲面，从变色镜片到水银镀膜，为每一种面孔提供恰如其分的表达。</p>
         <div class="philo-stats">
-          <div class="stat"><div class="stat__num"><span data-count="6">0</span></div><div class="stat__label">系列 Series</div></div>
-          <div class="stat"><div class="stat__num"><span data-count="790">0</span></div><div class="stat__label">款型 Models</div></div>
-          <div class="stat"><div class="stat__num"><span data-count="2642">0</span><sup>+</sup></div><div class="stat__label">配色 Colourways</div></div>
+          <div class="stat"><div class="stat__num"><span data-count="6">0</span></div><div class="stat__label" data-i18n="stat.series.label">系列 Series</div></div>
+          <div class="stat"><div class="stat__num"><span data-count="790">0</span></div><div class="stat__label" data-i18n="stat.models.label">款型 Models</div></div>
+          <div class="stat"><div class="stat__num"><span data-count="2642">0</span><sup>+</sup></div><div class="stat__label" data-i18n="stat.colors.label">配色 Colourways</div></div>
         </div>
       </div>
     </div>
@@ -210,19 +222,19 @@
     <div class="container">
       <div class="quickfind__box reveal">
         <div>
-          <h2 class="qf-title">按型号，找到那一副。</h2>
-          <p class="qf-sub">输入型号、颜色或材质关键词，在 790 款中即时检索。例如：312、8577、变色、水银、板材。</p>
+          <h2 class="qf-title" data-i18n="qf.title">按型号，找到那一副。</h2>
+          <p class="qf-sub" data-i18n="qf.sub">输入型号、颜色或材质关键词，在 790 款中即时检索。例如：312、8577、变色、水银、板材。</p>
         </div>
         <form class="qf-form" data-qf>
           <div class="qf-field">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.6"/><path d="m13.4 13.4 3.6 3.6"/></svg>
-            <input type="search" name="q" placeholder="输入型号，如 312、8577…" aria-label="搜索型号" autocomplete="off">
-            <button type="submit" aria-label="搜索"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+            <input type="search" name="q" placeholder="输入型号，如 312、8577…" aria-label="搜索型号" data-i18n-ph="qf.ph" data-i18n-aria="qf.ph" autocomplete="off">
+            <button type="submit" aria-label="搜索" data-i18n-aria="nav.search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
           </div>
           <div class="qf-tags">
-            <span>热门</span>
-            <a href="all.html?q=变色">变色</a><a href="all.html?q=水银">水银</a><a href="all.html?q=偏光">偏光</a>
-            <a href="all.html?q=黑框">黑框</a><a href="all.html?q=金属">金属</a><a href="all.html?q=板材">板材</a><a href="all.html?q=夜视">夜视</a>
+            <span data-i18n="qf.popular">热门</span>
+            <a href="all.html?q=变色" data-i18n="tag.变色">变色</a><a href="all.html?q=水银" data-i18n="tag.水银">水银</a><a href="all.html?q=偏光" data-i18n="tag.偏光">偏光</a>
+            <a href="all.html?q=黑框" data-i18n="tag.黑框">黑框</a><a href="all.html?q=金属" data-i18n="tag.金属">金属</a><a href="all.html?q=板材" data-i18n="tag.板材">板材</a><a href="all.html?q=夜视" data-i18n="tag.夜视">夜视</a>
           </div>
         </form>
       </div>
@@ -235,30 +247,31 @@
     <div class="footer__grid">
       <div class="footer__brand">
         <span class="footer__logo"><svg class="nav__mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12.5" cy="22.5" r="8.8"/><circle cx="27.5" cy="22.5" r="8.8"/><path d="M21.3 22.5c-1-.9-2.6-.9-3.6 0"/><path d="M3.7 20.2 7 15.4M36.3 20.2 33 15.4"/></svg><b>LUMEN</b></span>
-        <p>流明眼镜 · 线上产品画册。以光为名，汇集六大眼镜系列，为每一种面孔提供恰如其分的表达。</p>
+        <p data-i18n="footer.desc">流明眼镜 · 线上产品画册。以光为名，汇集六大眼镜系列，为每一种面孔提供恰如其分的表达。</p>
         <a class="footer__mail" href="mailto:anychew77@gmail.com">anychew77@gmail.com</a>
       </div>
       <div class="footer__col">
-        <h4>系列 Collections</h4>
-        <ul><li><a href="collections/sunglasses/">太阳镜 <small>SUNGLASSES</small></a></li><li><a href="collections/optical/">平光镜 <small>OPTICAL</small></a></li><li><a href="collections/reading/">老花镜 <small>READING</small></a></li><li><a href="collections/folding/">折叠太阳镜 <small>FOLDING</small></a></li><li><a href="collections/browline/">眉毛架 <small>BROWLINE</small></a></li><li><a href="collections/cycling/">骑行镜 <small>CYCLING</small></a></li></ul>
+        <h4 data-i18n="footer.col1">系列 Collections</h4>
+        <ul><li><a href="collections/sunglasses/"><span data-i18n="coll.sunglasses.name">太阳镜</span> <small>SUNGLASSES</small></a></li><li><a href="collections/optical/"><span data-i18n="coll.optical.name">平光镜</span> <small>OPTICAL</small></a></li><li><a href="collections/reading/"><span data-i18n="coll.reading.name">老花镜</span> <small>READING</small></a></li><li><a href="collections/folding/"><span data-i18n="coll.folding.name">折叠太阳镜</span> <small>FOLDING</small></a></li><li><a href="collections/browline/"><span data-i18n="coll.browline.name">眉毛架</span> <small>BROWLINE</small></a></li><li><a href="collections/cycling/"><span data-i18n="coll.cycling.name">骑行镜</span> <small>CYCLING</small></a></li></ul>
       </div>
       <div class="footer__col">
-        <h4>浏览 Explore</h4>
+        <h4 data-i18n="footer.col2">浏览 Explore</h4>
         <ul>
-          <li><a href="all.html">全部款型 <small>All Models</small></a></li>
-          <li><a href="about.html">品牌理念 <small>About</small></a></li>
-          <li><a href="contact.html">联系方式 <small>Contact</small></a></li>
-          <li><a href="index.html#collections">系列巡礼 <small>Collections</small></a></li>
+          <li><a href="all.html"><span data-i18n="footer.all">全部款型</span> <small>All Models</small></a></li>
+          <li><a href="about.html"><span data-i18n="footer.about">品牌理念</span> <small>About</small></a></li>
+          <li><a href="contact.html"><span data-i18n="footer.contact">联系方式</span> <small>Contact</small></a></li>
+          <li><a href="index.html#collections"><span data-i18n="footer.series">系列巡礼</span> <small>Collections</small></a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© 2026 LUMEN 流明眼镜 · OPTICAL ATELIER</span>
-      <span>线上产品画册 · 实物拍摄 · 以实物为准</span>
+      <span data-i18n="footer.rights">© 2026 LUMEN 流明眼镜 · OPTICAL ATELIER</span>
+      <span data-i18n="footer.note">线上产品画册 · 实物拍摄 · 以实物为准</span>
     </div>
   </div>
 </footer>
 <script>window.SITE_ROOT="";</script>
+<script src="assets/data/i18n.js"></script>
 <script src="assets/data/catalog.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

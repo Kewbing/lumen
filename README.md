@@ -10,6 +10,7 @@
 - 功能：系列瀑布流、按材质筛选、按型号 / 颜色 / 材质即时搜索、排序、详情灯箱（← → 翻页、Esc 关闭）、深链分享（`#m=12`）、全站 790 款检索、移动端适配
 - 价格：画册未含价格，当前全部款型显示「价格请询价」，详情弹窗内可一键「邮件询价」（预填型号/尺寸/材质）
 - 联系方式：**anychew77@gmail.com**（独立联系页 `contact.html`，支持复制邮箱、按系列快速询价；导航 / 页脚均有入口）
+- 多语言：右上角语言切换器支持 **中文 / English / 日本語 / 한국어 / Español** 五种语言，选择会记在浏览器（`localStorage`），全站文案、页面标题、卡片、详情弹窗、询价邮件模板、空状态与复制提示均随语言切换；搜索支持本地化关键词（如 `metal`、`photochromic`、`ミラー`、`선글라스`、`gafas de sol` 等自动映射到画册数据词）。也可用 `?lang=en` 直接打开指定语言（如 `https://kewbing.github.io/lumen/?lang=ja`）。
 
 ## 目录结构
 
@@ -22,8 +23,9 @@ collections/<系列>/        六个系列页（sunglasses / optical / reading / 
 404.html                   404 页
 assets/
   css/style.css            全站样式
-  js/app.js                交互脚本（筛选 / 搜索 / 灯箱 / 动效）
+  js/app.js                交互脚本（筛选 / 搜索 / 灯箱 / 动效 / 语言切换）
   data/catalog.js          全部款型数据（型号 / 尺寸 / 材质 / 配色）
+  data/i18n.js             五语言文案字典（window.I18N）与本地化搜索同义词（window.I18N_SEARCH）
   catalog/<系列>/          产品图：xxx.webp 整页原图、xxxc.webp 卡片图、xxxt.webp 缩略图
   fonts/                   自托管字体（Cormorant Garamond / Inter / Noto Serif SC / Noto Sans SC 子集）
   img/favicon.svg
@@ -58,6 +60,7 @@ git push origin main:gh-pages
 
 - **价格**：`assets/data/catalog.js` 中每款都有一个 `"price":null` 字段。把 `null` 改成数字（如 `199`）后，卡片与详情弹窗会显示 `¥199`；保持 `null` 则显示「价格请询价」。批量改价可修改交付工作区 `work/build.py` 的 `load_data()` 后重新生成。
 - **联系方式**：邮箱同时写在 `contact.html`、各页页脚、`assets/js/app.js` 的 `CONTACT_EMAIL`（用于弹窗「邮件询价」与「复制邮箱」）。修改后重新发布即可。
+- **修改多语言文案**：全部翻译集中在 `assets/data/i18n.js`（按 `zh / en / ja / ko / es` 分组，键名与页面元素上的 `data-i18n` 对应，`{models}`、`{n}`、`{coll}` 等为占位符）；本地化搜索词映射在同一文件的 `window.I18N_SEARCH`。改完直接刷新页面即可生效，无需重新构建。新增中文文案后，建议在交付工作区重新运行 `subset_fonts.py` 更新中文字体子集（日文假名已包含在子集内，韩文使用系统字体回退）。
 
 ## 常见问题
 

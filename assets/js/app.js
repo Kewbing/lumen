@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LUMEN 流明眼镜 — interactions
+   LUMEN 流明眼镜 — interactions + i18n
    ========================================================================== */
 (function () {
   "use strict";
@@ -8,11 +8,189 @@
   var CATALOG = window.CATALOG || { collections: [], featured: [], stats: {} };
   var PAGE = document.body.getAttribute("data-page") || "home";
   var CONTACT_EMAIL = "anychew77@gmail.com";
-  var PRICE_FALLBACK = "价格请询价";
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var pad3 = function (n) { return String(n).padStart(3, "0"); };
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ======================================================================
+     i18n
+     ====================================================================== */
+  var I18N = window.I18N || { zh: {} };
+  var I18N_LANGS = window.I18N_LANGS || [{ code: "zh", label: "中文", short: "中文" }];
+  var I18N_SEARCH = window.I18N_SEARCH || {};
+  var LANG_TAG = { zh: "zh-CN", en: "en", ja: "ja", ko: "ko", es: "es" };
+  var LANG_KEY = "lumen-lang";
+  var LANG = (function () {
+    var saved = "";
+    try { saved = localStorage.getItem(LANG_KEY) || ""; } catch (e) {}
+    var m = /[?&]lang=(zh|en|ja|ko|es)\b/.exec(location.search);
+    if (m) {
+      saved = m[1];
+      try { localStorage.setItem(LANG_KEY, saved); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete("lang");
+        history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+      } catch (e) {}
+    }
+    return I18N[saved] ? saved : "zh";
+  })();
+
+  function dict() { return I18N[LANG] || I18N.zh || {}; }
+  function t(key, vars) {
+    var s = dict()[key];
+    if (s === undefined || s === null) s = (I18N.zh || {})[key];
+    if (s === undefined || s === null) return key;
+    if (vars) s = String(s).replace(/\{(\w+)\}/g, function (m, k) { return (vars[k] !== undefined && vars[k] !== null) ? vars[k] : ""; });
+    return s;
+  }
+  function fmtNum(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function statsVars(extra) {
+    var st = CATALOG.stats || {};
+    var v = { series: st.series, models: st.models, n: st.models, colors: fmtNum(st.colors) };
+    if (extra) for (var k in extra) v[k] = extra[k];
+    return v;
+  }
+  function collLabel(coll) {
+    var key = "coll." + (typeof coll === "string" ? coll : coll.key) + ".name";
+    var v = dict()[key] || (I18N.zh || {})[key];
+    if (v) return v;
+    return typeof coll === "string" ? coll : coll.zh;
+  }
+  function collDesc(coll) {
+    var key = "coll." + (typeof coll === "string" ? coll : coll.key) + ".desc";
+    var v = dict()[key] || (I18N.zh || {})[key];
+    if (v) return v;
+    return typeof coll === "string" ? "" : coll.desc;
+  }
+  function matLabel(m) {
+    var key = "mat." + m;
+    return dict()[key] || (I18N.zh || {})[key] || m;
+  }
+  function matLabelStr(str) {
+    return String(str || "").split(/[+＋]/).map(function (x) { return x.trim(); }).filter(Boolean).map(matLabel).join("+");
+  }
+  function queryTerms(q) {
+    var raw = String(q || "").toLowerCase().trim();
+    if (!raw) return [];
+    var map = I18N_SEARCH[LANG];
+    if (LANG !== "zh" && map) {
+      if (map[raw]) return [map[raw]];
+      return raw.split(/\s+/).filter(Boolean).map(function (w) { return map[w] || w; });
+    }
+    return raw.split(/\s+/).filter(Boolean);
+  }
+
+  function applyI18n(scope) {
+    var base = scope || document;
+    $$("[data-i18n]", base).forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      var vars = statsVars();
+      if (el.hasAttribute("data-n")) vars.n = el.getAttribute("data-n");
+      var val = t(key, vars);
+      if (el.tagName === "OPTION" || el.tagName === "TITLE") el.textContent = val; else el.innerHTML = val;
+    });
+    $$("[data-i18n-ph]", base).forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"), statsVars())); });
+    $$("[data-i18n-aria]", base).forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"), statsVars())); });
+    $$("[data-i18n-title]", base).forEach(function (el) { el.setAttribute("title", t(el.getAttribute("data-i18n-title"), statsVars())); });
+  }
+
+  function updateMeta() {
+    var st = CATALOG.stats || {};
+    var title = "", desc = "";
+    if (PAGE === "home") {
+      title = t("meta.home.title"); desc = t("meta.home.desc", statsVars());
+    } else if (PAGE === "all") {
+      title = t("meta.all.title", statsVars()); desc = t("meta.all.desc", statsVars());
+    } else if (PAGE === "about") {
+      title = t("meta.about.title"); desc = t("meta.about.desc", statsVars());
+    } else if (PAGE === "contact") {
+      title = t("meta.contact.title"); desc = t("meta.contact.desc", statsVars());
+    } else if (PAGE === "collection") {
+      var coll = findColl(document.body.getAttribute("data-collection"));
+      if (coll) {
+        var v = statsVars({ name: collLabel(coll), en: coll.en, count: coll.count, desc: collDesc(coll) });
+        title = t("meta.coll.title", v); desc = t("meta.coll.desc", v);
+      }
+    } else if (PAGE === "404") {
+      title = t("meta.nf.title"); desc = t("nf.p");
+    }
+    if (title) document.title = title;
+    var md = $('meta[name="description"]'); if (md && desc) md.setAttribute("content", desc);
+    var ogt = $('meta[property="og:title"]'); if (ogt && title) ogt.setAttribute("content", title);
+    var ogd = $('meta[property="og:description"]'); if (ogd && desc) ogd.setAttribute("content", desc);
+  }
+
+  function updateLangUI() {
+    document.documentElement.setAttribute("data-lang", LANG);
+    document.documentElement.lang = LANG_TAG[LANG] || "zh-CN";
+    var cur = $("#langCur");
+    if (cur) {
+      var info = I18N_LANGS.filter(function (l) { return l.code === LANG; })[0];
+      cur.textContent = info ? info.short : LANG;
+    }
+    $$("button[data-lang]").forEach(function (b) {
+      var on = b.getAttribute("data-lang") === LANG;
+      b.classList.toggle("is-active", on);
+      if (b.getAttribute("role") === "option") b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  }
+
+  function updateMailLinks() {
+    var write = $("[data-mail-write]");
+    if (write) write.setAttribute("href", "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(t("contact.mailSubject")));
+    var qc = $("#quickChips");
+    if (qc) {
+      qc.innerHTML = CATALOG.collections.map(function (c) {
+        var subject = t("mail.quickSubject", { coll: collLabel(c) });
+        return '<a href="mailto:' + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + '">' + esc(collLabel(c)) + "</a>";
+      }).join("");
+    }
+  }
+
+  var viewRefresh = null;
+
+  function refreshAll() {
+    updateLangUI();
+    applyI18n(document);
+    updateMeta();
+    updateMailLinks();
+    if (viewRefresh) viewRefresh();
+    renderFeatured();
+    if (modal && modal.classList.contains("is-open")) renderModal();
+  }
+
+  function setLang(code) {
+    if (!I18N[code]) return;
+    LANG = code;
+    try { localStorage.setItem(LANG_KEY, code); } catch (e) {}
+    refreshAll();
+  }
+
+  var langBox = $("#lang"), langBtn = $("#langBtn");
+  function closeLangMenu() {
+    if (!langBox || !langBtn) return;
+    langBox.classList.remove("is-open");
+    langBtn.setAttribute("aria-expanded", "false");
+  }
+  if (langBox && langBtn) {
+    langBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = langBox.classList.toggle("is-open");
+      langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (langBox.classList.contains("is-open") && !langBox.contains(e.target)) closeLangMenu();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLangMenu(); });
+  }
+  $$("button[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setLang(b.getAttribute("data-lang"));
+      closeLangMenu();
+    });
+  });
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -161,29 +339,25 @@
   });
 
   /* ---------------- Card builders ---------------- */
-  function specText(m) {
-    var parts = [];
-    if (m.size) parts.push(m.size);
-    if (m.material) parts.push(m.material);
-    return parts.join(" · ") || "标准款";
-  }
   function priceText(m) {
-    return (m.price !== null && m.price !== undefined && m.price !== "") ? "¥" + m.price : PRICE_FALLBACK;
+    return (m.price !== null && m.price !== undefined && m.price !== "") ? "¥" + m.price : t("price.ask");
   }
   function cardHTML(coll, m, showColl) {
+    var name = collLabel(coll);
     var spec = [];
-    if (showColl) spec.push(coll.zh);
+    if (showColl) spec.push(name);
     if (m.size) spec.push(m.size);
-    if (m.material) spec.push(m.material);
-    var specStr = spec.join(" · ");
+    if (m.material) spec.push(matLabelStr(m.material));
+    var specStr = spec.join(" · ") || t("spec.std");
+    var modelName = m.model || m.n;
     return (
       '<article class="model-card" data-n="' + m.n + '" data-key="' + coll.key + '">' +
-        '<button class="model-card__btn" type="button" aria-label="查看 ' + esc(coll.zh) + ' MODEL ' + esc(m.model || m.n) + ' 详情">' +
-          '<span class="model-card__media"><img src="' + imgPath(coll.key, m.n, "t") + '" width="440" height="' + (m.th || Math.round(440 * m.h / m.w)) + '" loading="lazy" decoding="async" alt="' + esc(coll.zh) + ' MODEL ' + esc(m.model || m.n) + '"></span>' +
+        '<button class="model-card__btn" type="button" aria-label="' + esc(t("card.aria", { coll: name, model: modelName })) + '">' +
+          '<span class="model-card__media"><img src="' + imgPath(coll.key, m.n, "t") + '" width="440" height="' + (m.th || Math.round(440 * m.h / m.w)) + '" loading="lazy" decoding="async" alt="' + esc(name) + ' MODEL ' + esc(modelName) + '"></span>' +
           '<span class="model-card__info">' +
             '<span class="model-card__main">' +
               '<span class="model-card__model"><i>MODEL</i>' + esc(m.model || ("#" + pad3(m.n))) + '</span>' +
-              '<span class="model-card__spec">' + esc(specStr || "标准款") + '</span>' +
+              '<span class="model-card__spec">' + esc(specStr) + '</span>' +
               '<span class="model-card__price' + (m.price !== null && m.price !== undefined && m.price !== "" ? "" : " is-ask") + '">' + esc(priceText(m)) + '</span>' +
             '</span>' +
             '<span class="model-card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span>' +
@@ -199,36 +373,39 @@
     var item = modalState.list[modalState.idx];
     if (!item) return;
     var coll = item.coll, m = item.m;
+    var name = collLabel(coll);
+    var modelName = m.model || m.n;
     var view = $(".modal__view", modal), img = $("#mImg", modal);
     view.classList.add("is-loading");
     img.onload = function () { view.classList.remove("is-loading"); };
     img.src = imgPath(coll.key, m.n, "");
-    img.alt = coll.zh + " MODEL " + (m.model || m.n);
+    img.alt = name + " MODEL " + modelName;
 
-    $(".modal__eyebrow", modal).innerHTML = '<i></i>' + esc(coll.zh) + " · " + esc(coll.en);
+    $(".modal__eyebrow", modal).innerHTML = '<i></i>' + esc(name) + (LANG === "en" ? "" : " · " + esc(coll.en));
     $("#mModel", modal).innerHTML = '<small>MODEL</small>' + esc(m.model || ("#" + pad3(m.n)));
 
     var rows = "";
     var hasPrice = m.price !== null && m.price !== undefined && m.price !== "";
-    var inquiry = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("款型询价：" + coll.zh + " MODEL " + (m.model || m.n)) +
-      "&body=" + encodeURIComponent("您好，我想咨询以下款型的报价：\n\n系列：" + coll.zh + "（" + coll.en + "）\n型号：" + (m.model || m.n) +
-        (m.size ? "\n尺寸：" + m.size : "") + (m.material ? "\n材质：" + m.material : "") + "\n数量：\n\n请回复报价，谢谢。");
-    rows += '<div class="spec__row"><dt>价格 PRICE</dt><dd><span class="price-ask' + (hasPrice ? "" : " is-ask") + '">' + esc(priceText(m)) + '</span><a class="price-mail" href="' + inquiry + '">邮件询价 →</a></dd></div>';
+    var matStr = m.material ? matLabelStr(m.material) : "—";
+    var subject = t("mail.subject", { coll: name, model: modelName });
+    var body = t("mail.body", { coll: name, model: modelName, size: m.size || "—", material: matStr });
+    var inquiry = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    rows += '<div class="spec__row"><dt>' + esc(t("modal.price")) + '</dt><dd><span class="price-ask' + (hasPrice ? "" : " is-ask") + '">' + esc(priceText(m)) + '</span><a class="price-mail" href="' + inquiry + '">' + esc(t("modal.inquiry")) + '</a></dd></div>';
     if (m.size) {
       var sp = m.size.split("-");
       if (sp.length === 3) {
-        rows += '<div class="spec__row"><dt>尺寸 SIZE</dt><dd><div class="size-nums">' + esc(sp[0]) + '<i>□</i>' + esc(sp[1]) + '<i>–</i>' + esc(sp[2]) + '</div>' +
-          '<div class="size-labels"><span>镜片宽 ' + esc(sp[0]) + 'mm</span><span>鼻梁 ' + esc(sp[1]) + 'mm</span><span>镜腿 ' + esc(sp[2]) + 'mm</span></div></dd></div>';
+        rows += '<div class="spec__row"><dt>' + esc(t("modal.size")) + '</dt><dd><div class="size-nums">' + esc(sp[0]) + '<i>□</i>' + esc(sp[1]) + '<i>–</i>' + esc(sp[2]) + '</div>' +
+          '<div class="size-labels"><span>' + esc(t("modal.lens")) + ' ' + esc(sp[0]) + 'mm</span><span>' + esc(t("modal.bridge")) + ' ' + esc(sp[1]) + 'mm</span><span>' + esc(t("modal.temple")) + ' ' + esc(sp[2]) + 'mm</span></div></dd></div>';
       } else {
-        rows += '<div class="spec__row"><dt>尺寸 SIZE</dt><dd>' + esc(m.size) + '</dd></div>';
+        rows += '<div class="spec__row"><dt>' + esc(t("modal.size")) + '</dt><dd>' + esc(m.size) + '</dd></div>';
       }
     }
     if (m.material) {
       var mats = m.material.split(/[+＋、\/]/).filter(Boolean);
-      rows += '<div class="spec__row"><dt>材质 MATERIAL</dt><dd><div class="tags">' + mats.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div></dd></div>';
+      rows += '<div class="spec__row"><dt>' + esc(t("modal.material")) + '</dt><dd><div class="tags">' + mats.map(function (x) { return '<span class="tag">' + esc(matLabel(x.trim())) + '</span>'; }).join("") + '</div></dd></div>';
     }
     if (m.colors && m.colors.length) {
-      rows += '<div class="spec__row"><dt>配色 COLOURS</dt><dd><div class="tags">' + m.colors.map(function (t) { return '<span class="tag tag--accent">' + esc(t) + '</span>'; }).join("") + '</div></dd></div>';
+      rows += '<div class="spec__row"><dt>' + esc(t("modal.colors")) + '</dt><dd><div class="tags">' + m.colors.map(function (x) { return '<span class="tag tag--accent">' + esc(x) + '</span>'; }).join("") + '</div></dd></div>';
     }
     $(".spec", modal).innerHTML = rows;
 
@@ -287,13 +464,15 @@
     // material chips
     var freq = {};
     coll.models.forEach(function (m) {
-      (m.material || "").split(/[+＋、\/]/).forEach(function (t) {
-        t = t.trim(); if (!t) return; freq[t] = (freq[t] || 0) + 1;
+      (m.material || "").split(/[+＋、\/]/).forEach(function (x) {
+        x = x.trim(); if (!x) return; freq[x] = (freq[x] || 0) + 1;
       });
     });
     var mats = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 9);
-    chipsEl.innerHTML = '<button class="chip is-active" type="button" data-mat="">全部</button>' +
-      mats.map(function (t) { return '<button class="chip" type="button" data-mat="' + esc(t) + '">' + esc(t) + '</button>'; }).join("");
+    function buildChips() {
+      chipsEl.innerHTML = '<button class="chip' + (state.mat ? "" : " is-active") + '" type="button" data-mat="">' + esc(t("chip.all")) + '</button>' +
+        mats.map(function (x) { return '<button class="chip' + (state.mat === x ? " is-active" : "") + '" type="button" data-mat="' + esc(x) + '">' + esc(matLabel(x)) + '</button>'; }).join("");
+    }
     chipsEl.addEventListener("click", function (e) {
       var b = e.target.closest(".chip"); if (!b) return;
       $$(".chip", chipsEl).forEach(function (c) { c.classList.remove("is-active"); });
@@ -305,7 +484,7 @@
       if (state.mat && (m.material || "").indexOf(state.mat) === -1) return false;
       if (state.q) {
         var hay = [m.model, m.size, m.material, (m.colors || []).join(" ")].join(" ").toLowerCase();
-        var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+        var terms = queryTerms(state.q);
         for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) === -1) return false;
       }
       return true;
@@ -321,11 +500,11 @@
         current = current.slice().sort(function (a, b) { return (b.m.colors || []).length - (a.m.colors || []).length; });
       }
       grid.innerHTML = current.map(function (it) { return cardHTML(it.coll, it.m, false); }).join("");
-      if (countEl) countEl.innerHTML = "共 <b>" + current.length + "</b> 款";
+      if (countEl) countEl.innerHTML = t("tb.count", { n: current.length });
       if (empty) empty.classList.toggle("is-show", current.length === 0);
     }
-    var t;
-    input.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { state.q = input.value.trim(); apply(); }, 140); });
+    var timer;
+    input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { state.q = input.value.trim(); apply(); }, 140); });
     sortEl.addEventListener("change", function () { state.sort = sortEl.value; apply(); });
     grid.addEventListener("click", function (e) {
       var btn = e.target.closest(".model-card__btn"); if (!btn) return;
@@ -335,10 +514,11 @@
     });
     if (empty) $("button", empty).addEventListener("click", function () {
       input.value = ""; state.q = ""; state.mat = "";
-      $$(".chip", chipsEl).forEach(function (c, i) { c.classList.toggle("is-active", i === 0); });
-      apply();
+      buildChips(); apply();
     });
+    buildChips();
     apply();
+    viewRefresh = function () { buildChips(); apply(); };
 
     // deep link #m=12
     function fromHash() {
@@ -363,18 +543,20 @@
     var params = new URLSearchParams(location.search);
     var state = { q: params.get("q") || "", coll: params.get("c") || "", sort: "default" };
 
-    chipsEl.innerHTML = '<button class="chip' + (state.coll ? "" : " is-active") + '" type="button" data-coll="">全部 ' + all.length + '</button>' +
-      CATALOG.collections.map(function (c) {
-        return '<button class="chip' + (state.coll === c.key ? " is-active" : "") + '" type="button" data-coll="' + c.key + '">' + esc(c.zh) + " " + c.count + '</button>';
-      }).join("");
+    function buildChips() {
+      chipsEl.innerHTML = '<button class="chip' + (state.coll ? "" : " is-active") + '" type="button" data-coll="">' + esc(t("chip.all")) + ' ' + all.length + '</button>' +
+        CATALOG.collections.map(function (c) {
+          return '<button class="chip' + (state.coll === c.key ? " is-active" : "") + '" type="button" data-coll="' + c.key + '">' + esc(collLabel(c)) + " " + c.count + '</button>';
+        }).join("");
+    }
     if (input) input.value = state.q;
 
     function matches(item) {
       var c = item.coll, m = item.m;
       if (state.coll && c.key !== state.coll) return false;
       if (state.q) {
-        var hay = [m.model, m.size, m.material, c.zh, c.en, (m.colors || []).join(" ")].join(" ").toLowerCase();
-        var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+        var hay = [m.model, m.size, m.material, c.zh, c.en, collLabel(c), (m.colors || []).join(" ")].join(" ").toLowerCase();
+        var terms = queryTerms(state.q);
         for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) === -1) return false;
       }
       return true;
@@ -388,7 +570,7 @@
         current = current.slice().sort(function (a, b) { return (b.m.colors || []).length - (a.m.colors || []).length; });
       }
       grid.innerHTML = current.map(function (it) { return cardHTML(it.coll, it.m, true); }).join("");
-      if (countEl) countEl.innerHTML = "共 <b>" + current.length + "</b> 款";
+      if (countEl) countEl.innerHTML = t("tb.count", { n: current.length });
       if (empty) empty.classList.toggle("is-show", current.length === 0);
     }
     chipsEl.addEventListener("click", function (e) {
@@ -396,8 +578,8 @@
       $$(".chip", chipsEl).forEach(function (c) { c.classList.remove("is-active"); });
       b.classList.add("is-active"); state.coll = b.getAttribute("data-coll") || ""; apply();
     });
-    var t;
-    if (input) input.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { state.q = input.value.trim(); apply(); }, 140); });
+    var timer;
+    if (input) input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { state.q = input.value.trim(); apply(); }, 140); });
     if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; apply(); });
     grid.addEventListener("click", function (e) {
       var btn = e.target.closest(".model-card__btn"); if (!btn) return;
@@ -407,11 +589,13 @@
       if (idx >= 0) openModal(current, idx, "all");
     });
     if (empty) $("button", empty).addEventListener("click", function () {
-      input.value = ""; state.q = ""; state.coll = "";
-      $$(".chip", chipsEl).forEach(function (c, i) { c.classList.toggle("is-active", i === 0); });
-      apply();
+      if (input) input.value = "";
+      state.q = ""; state.coll = "";
+      buildChips(); apply();
     });
+    buildChips();
     apply();
+    viewRefresh = function () { buildChips(); apply(); };
 
     function fromHash() {
       var mt = /^#m=([a-z]+)-(\d+)/.exec(location.hash);
@@ -443,7 +627,7 @@
   $$("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var text = btn.getAttribute("data-copy");
-      function done() { showToast("邮箱已复制：" + text); }
+      function done() { showToast(t("toast.copied", { email: text })); }
       function fallback() {
         var ta = document.createElement("textarea");
         ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -472,24 +656,30 @@
      HOME: featured items
      ====================================================================== */
   var selTrack = $("#selTrack");
-  if (selTrack && CATALOG.featured) {
+  function renderFeatured() {
+    if (!selTrack || !CATALOG.featured) return;
     selTrack.innerHTML = CATALOG.featured.map(function (f) {
       var c = findColl(f.key); if (!c) return "";
       var m = null; for (var i = 0; i < c.models.length; i++) if (c.models[i].n === f.n) { m = c.models[i]; break; }
       if (!m) return "";
       return '<a class="sel-item" href="' + ROOT + "collections/" + c.key + '/#m=' + m.n + '">' +
-        '<div class="sel-item__media"><img src="' + imgPath(c.key, m.n, "t") + '" width="440" height="' + (m.th || Math.round(440 * m.h / m.w)) + '" loading="lazy" decoding="async" alt="' + esc(c.zh) + " MODEL " + esc(m.model || m.n) + '"></div>' +
-        '<div class="sel-item__meta"><span class="sel-item__model">MODEL<b>' + esc(m.model || m.n) + '</b></span><span class="sel-item__coll">' + esc(c.zh) + '</span></div>' +
+        '<div class="sel-item__media"><img src="' + imgPath(c.key, m.n, "t") + '" width="440" height="' + (m.th || Math.round(440 * m.h / m.w)) + '" loading="lazy" decoding="async" alt="' + esc(collLabel(c)) + " MODEL " + esc(m.model || m.n) + '"></div>' +
+        '<div class="sel-item__meta"><span class="sel-item__model">MODEL<b>' + esc(m.model || m.n) + '</b></span><span class="sel-item__coll">' + esc(collLabel(c)) + '</span></div>' +
         "</a>";
     }).join("");
     // re-evaluate carousel buttons after content injection
     $$("[data-carousel]").forEach(function (wrap) {
-      var track = $(".sel-track", wrap); var next = $("[data-car-next]", wrap);
-      if (track && next) { track.dispatchEvent(new Event("scroll")); }
+      var track = $(".sel-track", wrap);
+      if (track) track.dispatchEvent(new Event("scroll"));
     });
   }
 
   /* ---------------- Boot ---------------- */
+  updateLangUI();
+  applyI18n(document);
+  updateMeta();
+  updateMailLinks();
   if (PAGE === "collection") initCollection();
   if (PAGE === "all") initAll();
+  renderFeatured();
 })();

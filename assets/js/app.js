@@ -7,6 +7,8 @@
   var ROOT = document.documentElement.getAttribute("data-root") || "";
   var CATALOG = window.CATALOG || { collections: [], featured: [], stats: {} };
   var PAGE = document.body.getAttribute("data-page") || "home";
+  var CONTACT_EMAIL = "anychew77@gmail.com";
+  var PRICE_FALLBACK = "价格请询价";
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var pad3 = function (n) { return String(n).padStart(3, "0"); };
@@ -165,6 +167,9 @@
     if (m.material) parts.push(m.material);
     return parts.join(" · ") || "标准款";
   }
+  function priceText(m) {
+    return (m.price !== null && m.price !== undefined && m.price !== "") ? "¥" + m.price : PRICE_FALLBACK;
+  }
   function cardHTML(coll, m, showColl) {
     var spec = [];
     if (showColl) spec.push(coll.zh);
@@ -179,6 +184,7 @@
             '<span class="model-card__main">' +
               '<span class="model-card__model"><i>MODEL</i>' + esc(m.model || ("#" + pad3(m.n))) + '</span>' +
               '<span class="model-card__spec">' + esc(specStr || "标准款") + '</span>' +
+              '<span class="model-card__price' + (m.price !== null && m.price !== undefined && m.price !== "" ? "" : " is-ask") + '">' + esc(priceText(m)) + '</span>' +
             '</span>' +
             '<span class="model-card__go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></span>' +
           '</span>' +
@@ -203,6 +209,11 @@
     $("#mModel", modal).innerHTML = '<small>MODEL</small>' + esc(m.model || ("#" + pad3(m.n)));
 
     var rows = "";
+    var hasPrice = m.price !== null && m.price !== undefined && m.price !== "";
+    var inquiry = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("款型询价：" + coll.zh + " MODEL " + (m.model || m.n)) +
+      "&body=" + encodeURIComponent("您好，我想咨询以下款型的报价：\n\n系列：" + coll.zh + "（" + coll.en + "）\n型号：" + (m.model || m.n) +
+        (m.size ? "\n尺寸：" + m.size : "") + (m.material ? "\n材质：" + m.material : "") + "\n数量：\n\n请回复报价，谢谢。");
+    rows += '<div class="spec__row"><dt>价格 PRICE</dt><dd><span class="price-ask' + (hasPrice ? "" : " is-ask") + '">' + esc(priceText(m)) + '</span><a class="price-mail" href="' + inquiry + '">邮件询价 →</a></dd></div>';
     if (m.size) {
       var sp = m.size.split("-");
       if (sp.length === 3) {
@@ -412,6 +423,39 @@
     window.addEventListener("hashchange", fromHash);
     fromHash();
   }
+
+  /* ======================================================================
+     Copy to clipboard (contact page)
+     ====================================================================== */
+  var toastEl = null, toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      toastEl.setAttribute("role", "status");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2200);
+  }
+  $$("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      function done() { showToast("邮箱已复制：" + text); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+    });
+  });
 
   /* ======================================================================
      HOME: quick find

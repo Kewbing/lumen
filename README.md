@@ -8,6 +8,8 @@
 - 六大系列：太阳镜（283）、平光镜（169）、老花镜（287）、折叠太阳镜（35）、眉毛架（10）、骑行镜（6）
 - 每款含：型号 MODEL、尺寸 SIZE、材质 Material、配色色名（由画册页自动识别）
 - 功能：系列瀑布流、按材质筛选、按型号 / 颜色 / 材质即时搜索、排序、详情灯箱（← → 翻页、Esc 关闭）、深链分享（`#m=12`）、全站 790 款检索、移动端适配
+- 价格：画册未含价格，当前全部款型显示「价格请询价」，详情弹窗内可一键「邮件询价」（预填型号/尺寸/材质）
+- 联系方式：**anychew77@gmail.com**（独立联系页 `contact.html`，支持复制邮箱、按系列快速询价；导航 / 页脚均有入口）
 
 ## 目录结构
 
@@ -15,6 +17,7 @@
 index.html                 首页（Hero / 系列巡礼 / 本季精选 / 品牌理念 / 型号速查）
 all.html                   全部款型（790 款，按系列筛选 + 搜索）
 about.html                 品牌理念
+contact.html               联系方式（邮箱 anychew77@gmail.com）
 collections/<系列>/        六个系列页（sunglasses / optical / reading / folding / browline / cycling）
 404.html                   404 页
 assets/
@@ -50,6 +53,11 @@ git push origin main:gh-pages
 
 > 说明：仓库 Settings → Pages → Source 为「Deploy from a branch → gh-pages /(root)」。
 > 如需改用 GitHub Actions 部署，可在 Settings → Pages 将 Source 改为 GitHub Actions 并自行添加工作流。
+
+## 如何填写价格 / 修改联系方式
+
+- **价格**：`assets/data/catalog.js` 中每款都有一个 `"price":null` 字段。把 `null` 改成数字（如 `199`）后，卡片与详情弹窗会显示 `¥199`；保持 `null` 则显示「价格请询价」。批量改价可修改交付工作区 `work/build.py` 的 `load_data()` 后重新生成。
+- **联系方式**：邮箱同时写在 `contact.html`、各页页脚、`assets/js/app.js` 的 `CONTACT_EMAIL`（用于弹窗「邮件询价」与「复制邮箱」）。修改后重新发布即可。
 
 ## 常见问题
 
